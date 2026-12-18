@@ -122,7 +122,9 @@ Answer:"""
     warning = None
     if strict and not is_refusal:
         if gscore < 0.5:
-            warning = f"Low grounding score ({gscore:.2f}) â€” answer may contain unsupported content."
+            is_refusal = True
+            answer = REFUSAL
+            warning = f"Blocked by strict mode: low grounding score ({gscore:.2f})."
         elif not has_citation:
             warning = "Answer has no inline citations."
 

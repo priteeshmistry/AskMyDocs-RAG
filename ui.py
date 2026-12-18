@@ -3,7 +3,7 @@ from rag import ask, col
 
 st.set_page_config(page_title="AskMyDocs", page_icon="📚", layout="wide")
 st.title("📚 AskMyDocs")
-st.caption("RAG over your PDFs — answers only from indexed chunks")
+st.caption("RAG over your PDFs - answers only from indexed chunks")
 
 with st.sidebar:
     st.header("Settings")
@@ -33,7 +33,7 @@ for m in st.session_state.messages:
             if d["sources"]:
                 with st.expander("Sources"):
                     for s in d["sources"]:
-                        st.markdown(f"**[{s['rank']}] {s['source']} chunk {s['chunk_index']}** — distance {s['distance']}")
+                        st.markdown(f"**[{s['rank']}] {s['source']} chunk {s['chunk_index']}** - distance {s['distance']}")
                         st.code(s["text"][:500])
 
 if q := st.chat_input("Ask a question about the documents..."):
@@ -51,7 +51,7 @@ if q := st.chat_input("Ask a question about the documents..."):
         if r["sources"]:
             with st.expander("Sources"):
                 for s in r["sources"]:
-                    st.markdown(f"**[{s['rank']}] {s['source']} chunk {s['chunk_index']}** — distance {s['distance']}")
+                    st.markdown(f"**[{s['rank']}] {s['source']} chunk {s['chunk_index']}** - distance {s['distance']}")
                     st.code(s["text"][:500])
 
     st.session_state.messages.append({"role": "assistant", "content": r["answer"], "data": r})

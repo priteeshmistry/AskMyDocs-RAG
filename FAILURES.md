@@ -14,6 +14,8 @@ This document tracks observed failures, root causes, and fixes during developmen
 | 7 | "What is the attendance policy?" passed chunk 10 (`| Verify Credential`, 19 chars) | Tiny junk chunk from PDF layout matched almost any query at distance 0.4377 | Added minimum chunk length filter: `len(part.strip()) >= 50` in `chunk()`; re-indexed (9 chunks) | Resolved |
 | 8 | Education falsely refused at `max_distance=0.45` | Best education chunk is 0.4618; threshold 0.45 rejected it | Reverted threshold to 0.48; for LLM-level refusals, return `sources: []` so refused answers don't expose unused chunks | Resolved |
 
+| 9 | "give me python code to print hello world" returned hallucinated code | Query contained "Python" so 4 CV chunks passed the threshold; LLM answered from training data | Strict mode now blocks answers with grounding < 0.5, returns refusal with `sources: 0`, and warns "Blocked by strict mode" | Resolved |
+
 ## Known tradeoff
 
 At `max_distance=0.48`, recall is reduced for some relevant queries:
